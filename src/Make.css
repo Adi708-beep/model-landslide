@@ -1,0 +1,366 @@
+/* =========================================
+   PREMIUM EDITORIAL VIDEO PAGE
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.make-container {
+  --bg-editorial: #F4F1EB; /* Warm editorial cream */
+  --text-main: #1A1514; /* Deep espresso */
+  --text-muted: #6A5F5A;
+  --accent-choco: #4A3525;
+  
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-editorial);
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle premium grain texture */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   EDITORIAL SPLIT LAYOUT
+   ========================================= */
+
+.editorial-split {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1500px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 4.5fr 5.5fr; /* 45% Video, 55% Text */
+  align-items: center;
+  gap: 4rem;
+  padding: 4rem 6rem;
+}
+
+/* =========================================
+   LEFT: VERTICAL VIDEO SECTION
+   ========================================= */
+
+.video-section {
+  display: flex;
+  justify-content: flex-end; /* Align closer to the center gap */
+  align-items: center;
+  height: 100%;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px; /* Limits the width so it stays a vertical rectangle */
+  aspect-ratio: 9 / 16; /* Perfect vertical reel proportion */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 
+    0 40px 80px -20px rgba(74, 53, 37, 0.3),
+    0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  background-color: #1A1514; /* Fallback for video */
+}
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Elegant Video Overlay */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 21, 20, 0.4) 0%,
+    transparent 20%,
+    transparent 80%,
+    rgba(26, 21, 20, 0.6) 100%
+  );
+  pointer-events: none; /* Let clicks pass through to video if needed */
+}
+
+.video-top-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #F4F1EB;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(26, 21, 20, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: fit-content;
+}
+
+.video-top-tag .dot {
+  width: 6px;
+  height: 6px;
+  background-color: #E8B59E;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Video Controls */
+.video-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  pointer-events: auto; /* Re-enable pointer events for buttons */
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* Video Shadow beneath the frame */
+.video-shadow {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 30px;
+  background: radial-gradient(ellipse, rgba(74, 53, 37, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* =========================================
+   RIGHT: EDITORIAL TEXT SECTION
+   ========================================= */
+
+.text-section {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100%;
+}
+
+.content-wrapper {
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Badge */
+.editorial-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--accent-choco);
+  border-radius: 50px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-choco);
+  margin-bottom: 2rem;
+  background-color: rgba(74, 53, 37, 0.03);
+}
+
+/* Massive Editorial Title */
+.editorial-title {
+  font-size: clamp(4.5rem, 7vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+}
+
+/* Outline text effect for the second line */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text-main);
+}
+
+/* Meta Info */
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.meta-item {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-choco);
+}
+
+.meta-info .slash {
+  color: #A39690;
+  font-weight: 300;
+  font-size: 1rem;
+}
+
+/* Description */
+.editorial-desc {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+  font-weight: 400;
+  max-width: 540px;
+}
+
+/* =========================================
+   EDITORIAL BUTTON
+   ========================================= */
+
+.action-area {
+  margin-top: 1rem;
+}
+
+.editorial-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 1rem 0;
+  transition: opacity 0.3s ease;
+  text-transform: uppercase;
+}
+
+.editorial-btn .slashes {
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: #A39690;
+  font-size: 1rem;
+}
+
+.editorial-btn:hover {
+  opacity: 0.6;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1200px) {
+  .editorial-split {
+    padding: 3rem 4rem;
+    gap: 2rem;
+  }
+  .editorial-title { font-size: 5rem; }
+}
+
+@media (max-width: 900px) {
+  .editorial-split {
+    grid-template-columns: 1fr;
+    padding: 3rem 2rem;
+    gap: 4rem;
+    text-align: center;
+  }
+  
+  .video-section {
+    justify-content: center;
+  }
+  
+  .video-wrapper {
+    max-width: 350px; /* Smaller on tablet */
+  }
+  
+  .text-section {
+    justify-content: center;
+  }
+  
+  .content-wrapper {
+    align-items: center;
+  }
+  
+  .editorial-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .editorial-title {
+    font-size: 4.5rem;
+  }
+  
+  .meta-info {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .editorial-split {
+    padding: 2rem 1.5rem;
+  }
+  
+  .video-wrapper {
+    max-width: 100%; /* Full width on mobile */
+  }
+  
+  .editorial-title {
+    font-size: 3.5rem;
+  }
+  
+  .editorial-desc {
+    font-size: 0.95rem;
+  }
+}

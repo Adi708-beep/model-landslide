@@ -1,0 +1,364 @@
+/* =========================================
+   PREMIUM DARK EDITORIAL COFFEE PAGE
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.coffee-container {
+  /* Rich, Dark Coffee Palette */
+  --bg-coffee: #17110E; /* Deep espresso */
+  --text-main: #F5EBE8; /* Blush/Cream text */
+  --text-muted: #A39690;
+  --accent-gold: #C5A880;
+  
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-coffee);
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  position: relative;
+  overflow: hidden; /* Crucial for the bleeding image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle premium grain texture */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.05; 
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Massive Background Watermark */
+.bg-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 35vw;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 235, 232, 0.03);
+  white-space: nowrap;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================
+   EDITORIAL SPLIT LAYOUT
+   ========================================= */
+
+.editorial-split {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1700px;
+  min-height: 100vh;
+  display: grid;
+  /* Adjusted to give the image even more space */
+  grid-template-columns: 1fr 1.5fr; 
+  align-items: center;
+  gap: 0; 
+  padding: 4rem 4rem 4rem 6rem;
+}
+
+/* =========================================
+   LEFT: TEXT SECTION
+   ========================================= */
+
+.text-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 600px;
+  z-index: 20; /* Keeps text above the image */
+}
+
+.badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  width: 100%;
+}
+
+.editorial-badge {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  background-color: transparent;
+}
+
+.badge-line {
+  height: 1px;
+  flex: 1;
+  background-color: var(--accent-gold);
+  opacity: 0.2;
+}
+
+.massive-title {
+  /* Scaled up for maximum sophistication */
+  font-size: clamp(4.5rem, 7vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 2.5rem;
+}
+
+/* Outline text effect */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text-main);
+}
+
+.editorial-desc {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+  font-weight: 400;
+  max-width: 500px;
+}
+
+/* Premium Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 100%;
+  max-width: 500px;
+  margin: 2rem 0 3.5rem 0;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245, 235, 232, 0.1);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--accent-gold);
+  letter-spacing: -0.02em;
+}
+
+/* =========================================
+   RIGHT: BIG IMAGE SECTION (NO FRAME)
+   ========================================= */
+
+.image-section {
+  position: relative;
+  display: flex;
+  justify-content: flex-end; /* Aligns image to the right */
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+/* Ambient glow behind the beans */
+.image-glow {
+  position: absolute;
+  top: 50%;
+  left: 40%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle, 
+    rgba(197, 168, 128, 0.12) 0%, 
+    rgba(197, 168, 128, 0.04) 40%, 
+    transparent 70%
+  );
+  border-radius: 50%;
+  z-index: 1;
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* The massive transparent image - NO ANIMATION */
+.coffee-image {
+  position: relative;
+  z-index: 2;
+  /* Made significantly bigger to bleed across the screen */
+  width: 150%; 
+  max-width: 1400px;
+  height: auto;
+  object-fit: contain;
+  /* Deeper drop shadow to lift it off the dark background dramatically */
+  filter: drop-shadow(0 50px 80px rgba(0, 0, 0, 0.9));
+  /* Ensure the image stays perfectly still */
+  transform: none; 
+ 
+}
+
+/* =========================================
+   EDITORIAL BUTTON
+   ========================================= */
+
+.action-area {
+  position: relative;
+  display: inline-block;
+}
+
+.editorial-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.editorial-btn .slashes {
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.editorial-btn:hover {
+  color: var(--accent-gold);
+}
+
+.editorial-btn:hover .slashes {
+  transform: translateX(4px);
+}
+
+.btn-underline {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0;
+  width: 0%;
+  height: 1.5px;
+  background-color: var(--accent-gold);
+  transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.action-area:hover .btn-underline {
+  width: 100%;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1200px) {
+  .editorial-split {
+    padding: 3rem;
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .massive-title { font-size: 5.5rem; }
+  .coffee-image { width: 140%; }
+}
+
+@media (max-width: 950px) {
+  .editorial-split {
+    grid-template-columns: 1fr;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  
+  .text-section {
+    align-items: center;
+    max-width: 100%;
+    margin-bottom: 2rem;
+  }
+  
+  .badge-wrap {
+    justify-content: center;
+  }
+  
+  .badge-line {
+    display: none;
+  }
+  
+  .stats-grid {
+    justify-content: center;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .image-section {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  
+  .coffee-image {
+    width: 110%;
+    max-width: 600px;
+  }
+  
+  .image-glow {
+    left: 50%;
+  }
+}
+
+@media (max-width: 480px) {
+  .editorial-split {
+    padding: 4rem 1.5rem;
+  }
+  
+  .massive-title {
+    font-size: 3.8rem;
+  }
+  
+  .outline-text {
+    -webkit-text-stroke: 1px var(--text-main);
+  }
+  
+  .editorial-desc {
+    font-size: 0.9rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  .coffee-image {
+    width: 130%;
+  }
+}

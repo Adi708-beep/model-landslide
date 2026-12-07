@@ -1,0 +1,493 @@
+/* =========================================
+   PREMIUM EDITORIAL LAUNCH PAGE
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.launch-container {
+  --bg-editorial: #F5EBE8; 
+  --text-main: #171311; 
+  --text-muted: #6A5F5A;
+  --accent-choco: #4A3525;
+  --accent-gold: #C5A880;
+  
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-editorial);
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  position: relative;
+  overflow: hidden; /* Prevents scrollbars from the massive watermark */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle premium grain texture */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Massive Background Watermark */
+.bg-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40vw;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(74, 53, 37, 0.05);
+  white-space: nowrap;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================
+   3-COLUMN EDITORIAL SPLIT
+   ========================================= */
+
+.editorial-tri-split {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1800px;
+  min-height: 100vh;
+  display: grid;
+  /* Changed ratio to give the center video more horizontal space */
+  grid-template-columns: 1fr 2.2fr 1fr; 
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 4rem;
+}
+
+/* =========================================
+   TEXT SECTIONS (LEFT & RIGHT)
+   ========================================= */
+
+.side-text {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+/* --- LEFT TEXT --- */
+.left-text {
+  align-items: flex-start;
+  padding-right: 1rem;
+}
+
+.badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.editorial-badge {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--accent-choco);
+  border-radius: 50px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-choco);
+  background-color: transparent;
+}
+
+.badge-line {
+  height: 1px;
+  flex: 1;
+  background-color: var(--accent-choco);
+  opacity: 0.2;
+}
+
+.massive-title {
+  font-size: clamp(3rem, 4.5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text-main);
+}
+
+.editorial-desc {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+  font-weight: 400;
+}
+
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(74, 53, 37, 0.15);
+  width: 100%;
+}
+
+.meta-item {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-choco);
+}
+
+.meta-info .slash {
+  color: #A39690;
+  font-weight: 300;
+  font-size: 1rem;
+}
+
+/* --- RIGHT TEXT --- */
+.right-text {
+  align-items: flex-start;
+  padding-left: 1rem;
+}
+
+.sub-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 2.5rem;
+}
+
+.flavor-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.flavor-list li {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.flavor-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  padding-top: 0.15rem;
+}
+
+.flavor-desc strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--text-main);
+}
+
+.flavor-desc p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.launch-date {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #A39690;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================
+   CENTER: MASSIVE VERTICAL VIDEO SECTION
+   ========================================= */
+
+.video-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  /* MASSIVELY increased size */
+  max-width: 750px; 
+  aspect-ratio: 9 / 16;
+  border-radius: 24px;
+  padding: 16px; /* Slightly thicker matte frame for the bigger size */
+  background: linear-gradient(145deg, #ffffff 0%, #f0ece1 100%);
+  box-shadow: 
+    0 50px 100px -20px rgba(74, 53, 37, 0.3),
+    0 30px 60px -30px rgba(0, 0, 0, 0.15),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  background-color: #1A1514;
+}
+
+/* Video Overlay */
+.video-overlay {
+  position: absolute;
+  inset: 16px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 21, 20, 0.4) 0%,
+    transparent 20%,
+    transparent 80%,
+    rgba(26, 21, 20, 0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* Glassmorphic Controls Dock */
+.video-controls-dock {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: rgba(26, 21, 20, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 0.3rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.control-divider {
+  width: 1px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin: 0 0.1rem;
+}
+
+.icon-btn {
+  width: 32px; /* Slightly larger for the bigger video */
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+/* Ambient Video Shadow */
+.video-shadow {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 50px;
+  background: radial-gradient(ellipse, rgba(74, 53, 37, 0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(15px);
+}
+
+/* =========================================
+   EDITORIAL BUTTON
+   ========================================= */
+
+.action-area {
+  position: relative;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.editorial-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.editorial-btn .slashes {
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--accent-choco);
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.editorial-btn:hover {
+  color: var(--accent-choco);
+}
+
+.editorial-btn:hover .slashes {
+  transform: translateX(4px);
+}
+
+.btn-underline {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0;
+  width: 0%;
+  height: 1.5px;
+  background-color: var(--accent-choco);
+  transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.action-area:hover .btn-underline {
+  width: 100%;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Tablet / Small Desktop */
+@media (max-width: 1200px) {
+  .editorial-tri-split {
+    padding: 3rem 2rem;
+    gap: 1.5rem;
+    grid-template-columns: 1fr 1.6fr 1fr; /* Rebalance for smaller screens */
+  }
+  .massive-title { font-size: 4rem; }
+  .video-wrapper { max-width: 550px; }
+}
+
+/* Mobile Stacking */
+@media (max-width: 950px) {
+  .editorial-tri-split {
+    grid-template-columns: 1fr;
+    padding: 5rem 2rem;
+    gap: 4rem;
+    text-align: center;
+  }
+  
+  .left-text, .right-text {
+    align-items: center;
+    padding: 0;
+  }
+  
+  .badge-wrap {
+    justify-content: center;
+  }
+  
+  .badge-line {
+    display: none;
+  }
+  
+  .meta-info {
+    justify-content: center;
+    border-top: none;
+  }
+  
+  .video-wrapper {
+    /* Keeps the video massive on mobile but fits the screen width */
+    max-width: 500px; 
+    padding: 12px;
+  }
+
+  .video-overlay {
+    inset: 12px;
+  }
+  
+  .flavor-list li {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .flavor-num {
+    padding-top: 0;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .editorial-tri-split {
+    padding: 3rem 1.25rem;
+    gap: 3rem;
+  }
+  
+  .massive-title {
+    font-size: 3.2rem;
+  }
+  
+  .outline-text {
+    -webkit-text-stroke: 1px var(--text-main);
+  }
+  
+  .video-wrapper {
+    /* Takes full width of the padding container */
+    max-width: 100%;
+    padding: 10px;
+    border-radius: 18px;
+  }
+  
+  .video-overlay {
+    inset: 10px;
+    border-radius: 10px;
+  }
+
+  .video-controls-dock {
+    bottom: 1rem; /* Adjust control position slightly for mobile */
+  }
+}
